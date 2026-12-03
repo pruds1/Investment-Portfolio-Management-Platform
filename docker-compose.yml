@@ -1,0 +1,19 @@
+services:
+  portfolio:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/portfolio.db
+      SEED_ON_STARTUP: "1"
+    volumes:
+      - portfolio-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  portfolio-data:
